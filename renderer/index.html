@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 自定义标题栏 -->
+    <header id="titlebar">
+      <span class="tb-drag">
+        <span class="tb-logo">🍅</span>
+        <span class="tb-title">番茄钟</span>
+      </span>
+      <span class="tb-controls">
+        <button id="btn-mini" class="tb-btn" title="迷你模式" tabindex="-1">▢</button>
+        <button id="btn-min" class="tb-btn" title="最小化" tabindex="-1">─</button>
+        <button id="btn-close" class="tb-btn tb-close" title="关闭到托盘" tabindex="-1">✕</button>
+      </span>
+    </header>
+
+    <main id="content">
+
+      <!-- 环形计时 -->
+      <section id="timer">
+        <svg id="ring-svg" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="88" />
+          <circle id="ring" class="ring-fg" cx="100" cy="100" r="88" />
+        </svg>
+        <div id="time">25:00</div>
+        <div id="phase-label">专注</div>
+      </section>
+
+      <!-- 周期进度点 -->
+      <div id="dots"></div>
+
+      <!-- 控制按钮 -->
+      <div id="controls">
+        <button id="btn-reset" class="ctl">重置</button>
+        <button id="btn-start" class="ctl primary">开始</button>
+        <button id="btn-skip" class="ctl">跳过</button>
+      </div>
+
+      <div id="stats-summary">今日已完成 <b id="today-count">0</b> 个番茄</div>
+
+      <!-- 底部标签 -->
+      <nav id="tabs">
+        <button class="tab active" data-tab="timer">计时</button>
+        <button class="tab" data-tab="settings">设置</button>
+        <button class="tab" data-tab="stats">统计</button>
+      </nav>
+
+      <!-- 设置面板 -->
+      <section id="panel-settings" class="panel">
+        <div class="field">
+          <label for="in-focus">专注时长（分钟）</label>
+          <input id="in-focus" type="number" min="1" max="180" value="25" />
+        </div>
+        <div class="field">
+          <label for="in-short">短休息（分钟）</label>
+          <input id="in-short" type="number" min="1" max="60" value="5" />
+        </div>
+        <div class="field">
+          <label for="in-long">长休息（分钟）</label>
+          <input id="in-long" type="number" min="1" max="90" value="15" />
+        </div>
+        <div class="field">
+          <label for="in-interval">长休息间隔（个番茄）</label>
+          <input id="in-interval" type="number" min="1" max="12" value="4" />
+        </div>
+        <div class="field check">
+          <label for="in-autostart">自动开始下一阶段</label>
+          <input id="in-autostart" type="checkbox" />
+        </div>
+        <div class="field check">
+          <label for="in-sound">结束提示音</label>
+          <input id="in-sound" type="checkbox" checked />
+        </div>
+        <div class="field check">
+          <label for="in-top">窗口置顶显示</label>
+          <input id="in-top" type="checkbox" />
+        </div>
+        <button id="btn-save" class="ctl primary wide">保存设置</button>
+        <div id="save-tip" class="tip"></div>
+      </section>
+
+      <!-- 统计面板 -->
+      <section id="panel-stats" class="panel">
+        <div id="chart"></div>
+        <div id="stats-list"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
